@@ -1,0 +1,40 @@
+<!-- <p>dashboard works!</p>
+<a routerLink="/manage/members">Go to Members</a> -->
+
+<div class="container py-5 dashboard-page">
+
+    <h2 class="mb-4 text-center fw-semibold ">
+        Library Dashboard
+    </h2>
+
+    <div class="row justify-content-center mt-4">
+        @for (card of cards; track card.route) {
+        <div class="col-md-4 col-lg-3 mb-4">
+
+            <!-- gradient border  -->
+            <div class="gradient-border-card" [routerLink]="['/manage', card.route]">
+
+                <!-- inner card -->
+                <div class="card dashboard-card card-inner text-center border-0">
+                    <div class="card-body">
+                        <div class="icon mb-3">
+                            {{ card.icon }}
+                        </div>
+
+                        <h5 class="card-title">
+                            {{ card.title }}
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            {{ card.description }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+
+</div>
+
+<!-- uses [routerLink]="['/manage', card.route]" to pass module name -->

@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Global Theme */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #fff; 
+
+/*  background: linear-gradient(180deg, #f8f9fa 0%, #7190c4 100%); */
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Root layout */
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*  THIS FIXES YOUR ISSUE */
+.page-content {
+  padding-top: 40px;     // move all pages down
+  padding-bottom: 40px;
+}

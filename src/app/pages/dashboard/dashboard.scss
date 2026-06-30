@@ -1,0 +1,78 @@
+.dashboard-card {
+  cursor: pointer;
+  border-radius: 14px;
+  background: #ffffff;
+/*    transition: transform 0.25s ease, box-shadow 0.25s ease; 
+  will-change: transform; */
+}
+
+/* .dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}  */
+
+.icon {
+  font-size: 42px;
+  line-height: 1;
+}
+
+/* 🌈 Animated Gradient Border */
+.gradient-border-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 4px;
+  cursor: pointer;
+
+  background: linear-gradient(
+    270deg,
+    #ff4d4d,
+    #ffa500,
+    #ffff00,
+    #00ff99,
+    #4da6ff,
+    #a855f7,
+    #ff4d4d
+  );
+
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+}
+
+/* Inner card */
+.gradient-border-card .card-inner {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-radius: 16px;
+}
+
+/* Glow */
+.gradient-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: inherit;
+  /* filter: blur(14px); */
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* .gradient-border-card {
+  animation-play-state: paused;
+}
+
+.gradient-border-card:hover {
+  animation-play-state: running;
+} */
+/* 🔥 Gradient Animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

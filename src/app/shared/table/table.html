@@ -1,0 +1,54 @@
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        @for (col of columns; track col) {
+                        <th class="text-uppercase small text-muted ps-4">
+                            {{ col | titlecase }}
+                        </th>
+                        }
+                        <th class="text-uppercase small text-muted text-center pe-4">
+                            Action
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (row of data; track row.id) {
+                    <tr>
+                        @for (col of columns; track col) {
+                        <td class="ps-4">
+                            <!-- Avatar -->
+                            @if (col === 'name' || col === 'memberName' || col === 'author') {
+                            <div class="d-flex align-items-center gap-2">
+                                <app-avatar [name]="row[col]"></app-avatar>
+                                <span class="fw-medium">{{ row[col] }}</span>
+                            </div>
+                            } @else {
+                            {{ row[col] }}
+                            }
+                        </td>
+                        }
+
+                        <td class="text-center pe-4">
+                            <button class="btn btn-sm btn-outline-primary me-2" (click)="edit.emit(row)">
+                                Edit
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger" (click)="delete.emit(row)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>

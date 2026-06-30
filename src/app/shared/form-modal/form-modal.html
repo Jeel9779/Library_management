@@ -1,0 +1,48 @@
+<div class="modal-header">
+    <h5 class="modal-title">
+        {{ module | titlecase }}
+    </h5>
+    <button type="button" class="btn-close" (click)="cancel()"></button>
+</div>
+
+<div class="modal-body">
+
+    <!-- MEMBERS FORM -->
+    @if (module === 'members') {
+    <input class="form-control mb-2" placeholder="Name" [(ngModel)]="formData.name">
+
+    <input class="form-control mb-2" placeholder="Email" [(ngModel)]="formData.email">
+
+    <input class="form-control mb-2" placeholder="Phone" [(ngModel)]="formData.phone">
+    }
+
+    <!-- BOOKS FORM -->
+    @if (module === 'books') {
+    <input class="form-control mb-2" placeholder="Title" [(ngModel)]="formData.title">
+
+    <input class="form-control mb-2" placeholder="Author" [(ngModel)]="formData.author">
+
+    <input class="form-control mb-2" type="number" placeholder="Quantity" [(ngModel)]="formData.quantity">
+    }
+
+    <!-- ISSUED BOOKS FORM -->
+    @if (module === 'issued-books') {
+    <input class="form-control mb-2" placeholder="Member Name" [(ngModel)]="formData.memberName">
+
+    <input class="form-control mb-2" placeholder="Book Title" [(ngModel)]="formData.bookTitle">
+
+    <input class="form-control mb-2" type="date" [(ngModel)]="formData.issueDate">
+
+    <input class="form-control mb-2" type="date" [(ngModel)]="formData.returnDate">
+    }
+
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-secondary" (click)="cancel()">
+        Cancel
+    </button>
+    <button class="btn btn-primary" (click)="save()">
+        Save
+    </button>
+</div>
